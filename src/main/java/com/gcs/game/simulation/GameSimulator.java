@@ -19,6 +19,7 @@ import com.gcs.game.engine.math.model20260804.Model20260804Engine;
 import com.gcs.game.engine.math.model20260825.Model20260825Engine;
 import com.gcs.game.engine.math.model20260903.Model20260903Engine;
 import com.gcs.game.engine.math.model20260923.Model20260923Engine;
+import com.gcs.game.engine.math.model20261007.Model20261007Engine;
 import com.gcs.game.engine.math.model5070530.Model5070530Engine;
 import com.gcs.game.engine.math.model6060630.Model6060630Engine;
 import com.gcs.game.engine.math.model6080630.Model6080630Engine;
@@ -31,10 +32,7 @@ import com.gcs.game.exception.InvalidGameStateException;
 import com.gcs.game.exception.InvalidPlayerInputException;
 import com.gcs.game.simulation.blackJack.engine.BlackJackEngineResult;
 import com.gcs.game.simulation.blackJack.vo.BlackJackConfigInfo;
-import com.gcs.game.simulation.keno.engine.BirdOfAKindKenoSpinResult;
-import com.gcs.game.simulation.keno.engine.KenoEngineResult;
-import com.gcs.game.simulation.keno.engine.MakinBaconKenoSpinResult;
-import com.gcs.game.simulation.keno.engine.RabbitInTheHatKenoSpinResult;
+import com.gcs.game.simulation.keno.engine.*;
 import com.gcs.game.simulation.keno.vo.KenoConfigInfo;
 import com.gcs.game.simulation.poker.engine.PokerEngineResult;
 import com.gcs.game.simulation.poker.vo.PokerConfigInfo;
@@ -52,7 +50,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class GameSimulator {
-    private static String simulation_version_info = "20260927_V1.0";
+    private static String simulation_version_info = "20261008_V1.0";
 
     public static void main(String[] args) {
         if (args.length > 0) {
@@ -161,6 +159,9 @@ public class GameSimulator {
                             } else if (engine instanceof Model20260923Engine) {
                                 BirdOfAKindKenoSpinResult birdKenoSpinResult = new BirdOfAKindKenoSpinResult();
                                 birdKenoSpinResult.spinResult(engine, gameLogicBean, configInfo, kenoModel);
+                            } else if (engine instanceof Model20261007Engine) {
+                                AtomicBallKenoSpinResult atomicBallKenoSpinResult = new AtomicBallKenoSpinResult();
+                                atomicBallKenoSpinResult.spinResult(engine, gameLogicBean, configInfo, kenoModel);
                             }
                         }
                     } else if (outputInfoType == BaseConstant.WIN_PAY_OUTPUT_TYPE) {

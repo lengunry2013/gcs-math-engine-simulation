@@ -20,9 +20,11 @@ import com.gcs.game.utils.GameConstant;
 import com.gcs.game.utils.RandomUtil;
 import com.gcs.game.utils.RandomWeightUntil;
 import com.gcs.game.vo.BaseGameLogicBean;
+import com.gcs.game.vo.InputInfo;
 import com.gcs.game.vo.PlayerInputInfo;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -94,7 +96,18 @@ public class GoldenFortuneSpinResult extends LittleDragonBunsSpinResult {
                     }
                 }
                 spinCount++;
+               /* InputInfo inputInfo = new InputInfo();
+                List<int[]> inputPositions = new ArrayList<>();
+                int[] positions = {53, 68, 15, 13, 43};
+                inputPositions.add(positions);
+                inputInfo.setInputPosition(inputPositions);
+                List<Integer> swTypeList = new ArrayList<>();
+                swTypeList.add(0);
+                swTypeList.add(1);
+                inputInfo.setSwType(swTypeList);
+                inputInfo.setSwTriggerIndex(3);*/
                 gameLogicBean = (SlotGameLogicBean) engine.gameStart(gameLogicBean, gameLogicMap, null, null);
+                //gameLogicBean = (SlotGameLogicBean) engine.gameStart(gameLogicBean, gameLogicMap, inputInfo, null);
                 long totalBet = gameLogicBean.getSumBetCredit();
                 playerCredit -= totalBet;
                 double jackpotWin = computeJackpot(resultInfo, totalBet, model);
