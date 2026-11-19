@@ -21,6 +21,7 @@ import com.gcs.game.engine.math.model20260903.Model20260903Engine;
 import com.gcs.game.engine.math.model20260923.Model20260923Engine;
 import com.gcs.game.engine.math.model20261007.Model20261007Engine;
 import com.gcs.game.engine.math.model20261021.Model20261021Engine;
+import com.gcs.game.engine.math.model20261109.Model20261109Engine;
 import com.gcs.game.engine.math.model5070530.Model5070530Engine;
 import com.gcs.game.engine.math.model6060630.Model6060630Engine;
 import com.gcs.game.engine.math.model6080630.Model6080630Engine;
@@ -51,7 +52,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class GameSimulator {
-    private static String simulation_version_info = "20261023_V1.0";
+    private static String simulation_version_info = "20261119_V1.0";
 
     public static void main(String[] args) {
         if (args.length > 0) {
@@ -138,6 +139,9 @@ public class GameSimulator {
                             } else if (engine instanceof Model20260825Engine) {
                                 GoldenFortuneSpinResult spinResult = new GoldenFortuneSpinResult();
                                 spinResult.cycleSpinForGoldenFortune(engine, gameLogicBean, configInfo, slotModel);
+                            } else if (engine instanceof Model20261109Engine) {
+                                KingsOfCash2SpinResult spinResult = new KingsOfCash2SpinResult();
+                                spinResult.cycleSpinForKingsOfCash2(engine, gameLogicBean, configInfo, slotModel);
                             }
                             //TODO
                         } else if (engine instanceof Model6080630Engine || engine instanceof Model6060630Engine) {

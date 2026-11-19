@@ -3,6 +3,8 @@ package com.gcs.game.simulation.slot.engine;
 import com.gcs.game.engine.math.model1010802.Model1010802SpinResult;
 import com.gcs.game.engine.math.model20260507.Model20260507SpinResult;
 import com.gcs.game.engine.math.model20260701.Model20260701SpinResult;
+import com.gcs.game.engine.math.model20261109.Model20261109;
+import com.gcs.game.engine.math.model20261109.Model20261109SpinResult;
 import com.gcs.game.engine.poker.utils.PokerGameConstant;
 import com.gcs.game.engine.slots.model.BaseSlotModel;
 import com.gcs.game.engine.slots.model.IWildPositionsChange;
@@ -17,6 +19,7 @@ import com.gcs.game.simulation.slot.vo.SlotConfigInfo;
 import com.gcs.game.simulation.util.BaseConstant;
 import com.gcs.game.testengine.math.model20260507.Model20260507Test;
 import com.gcs.game.testengine.math.model20260701.Model20260701Test;
+import com.gcs.game.testengine.math.model20261109.Model20261109Test;
 import com.gcs.game.testengine.model.IBaseReelsDefaultConfig;
 import com.gcs.game.utils.RandomUtil;
 
@@ -160,6 +163,10 @@ public class GameEngineCompute {
                                 }
                             } else if (spinResult instanceof Model20260701SpinResult) {
                                 if (symbolNo == Model20260701Test.SW_SYMBOL) {
+                                    continue;
+                                }
+                            } else if (spinResult instanceof Model20261109SpinResult) {
+                                if (symbolNo == Model20261109Test.SC2_SYMBOL) {
                                     continue;
                                 }
                             }
