@@ -22,6 +22,7 @@ import com.gcs.game.engine.math.model20260923.Model20260923Engine;
 import com.gcs.game.engine.math.model20261007.Model20261007Engine;
 import com.gcs.game.engine.math.model20261021.Model20261021Engine;
 import com.gcs.game.engine.math.model20261109.Model20261109Engine;
+import com.gcs.game.engine.math.model20261124.Model20261124Engine;
 import com.gcs.game.engine.math.model5070530.Model5070530Engine;
 import com.gcs.game.engine.math.model6060630.Model6060630Engine;
 import com.gcs.game.engine.math.model6080630.Model6080630Engine;
@@ -52,7 +53,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class GameSimulator {
-    private static String simulation_version_info = "20261119_V1.0";
+    private static String simulation_version_info = "20261126_V1.0";
 
     public static void main(String[] args) {
         if (args.length > 0) {
@@ -169,6 +170,9 @@ public class GameSimulator {
                                 atomicBallKenoSpinResult.spinResult(engine, gameLogicBean, configInfo, kenoModel);
                             } else if (engine instanceof Model20261021Engine) {
                                 CheddarQuestKenoSpinResult kenoSpinResult = new CheddarQuestKenoSpinResult();
+                                kenoSpinResult.spinResult(engine, gameLogicBean, configInfo, kenoModel);
+                            } else if (engine instanceof Model20261124Engine) {
+                                GoldenCloverKenoSpinResult kenoSpinResult = new GoldenCloverKenoSpinResult();
                                 kenoSpinResult.spinResult(engine, gameLogicBean, configInfo, kenoModel);
                             }
                         }
