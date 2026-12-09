@@ -117,6 +117,7 @@ public class LiquidGoldSpinResult extends LittleDragonBunsSpinResult {
                     int fsType = Model20260520Test.freespinType;
                     long fsCoinOut = 0L;
                     long fsTotalTimes = 0L;
+                    long fsTotalBet = 0L;
                     int fsScriptIndex = Model20260520Test.freespinRandomIndex;
                     //start freespin or bonus
                     while (true) {
@@ -135,6 +136,7 @@ public class LiquidGoldSpinResult extends LittleDragonBunsSpinResult {
                                 }
                                 totalWon += freespinWon;
                                 fsCoinOut += freespinWon;
+                                fsTotalBet++;
                                 fsTotalTimes++;
                                 int fsWildIndex = getWildIndex(mathModel.getWildReels(), fsSpinResult);
                                 switch (fsType) {
@@ -180,6 +182,7 @@ public class LiquidGoldSpinResult extends LittleDragonBunsSpinResult {
                                 resultInfo.setFreespinTotalWin(
                                         resultInfo.getFreespinTotalWin()
                                                 + fsCoinOut);
+                                resultInfo.setTotalCoinIn(resultInfo.getTotalCoinIn() + fsTotalBet);
                             }
                         } else if (gameSessionBean.getGamePlayStatus() == GameConstant.SLOT_GAME_STATUS_COMPLETE) {
                             break;
@@ -307,6 +310,7 @@ public class LiquidGoldSpinResult extends LittleDragonBunsSpinResult {
                 strbHeader.append("Fs RW").append(i + 1).append(" Win").append(BaseConstant.TAB_STR);
             }
             strbHeader.append("Total Pay Cap Hit").append(BaseConstant.TAB_STR);
+            strbHeader.append("Fs Total Wager").append(BaseConstant.TAB_STR);
             FileWriteUtil.writeFileHeadInfo(configInfo.getOutputFileName(), strbHeader.toString());
         }
         StringBuilder strContent = new StringBuilder();
@@ -372,6 +376,7 @@ public class LiquidGoldSpinResult extends LittleDragonBunsSpinResult {
             strContent.append(fsRwWin).append(BaseConstant.TAB_STR);
         }
         strContent.append(resultInfo.getTotalPayCapHit()).append(BaseConstant.TAB_STR);
+        strContent.append(resultInfo.getFreespinTotalTimes()).append(BaseConstant.TAB_STR);
         FileWriteUtil.outputPrint(strContent.toString(), configInfo.getOutputFileName(), configInfo, 0);
     }
 

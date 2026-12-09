@@ -62,6 +62,9 @@ public class Model20260520Test extends Model20260520 implements IConfigWeight, I
                     {0, 0, 0, 0, 0}       // 15
             };
         }
+        if (configWeight != null && configWeight.getDynamicPayTable() != null) {
+            return configWeight.getDynamicPayTable();
+        }
         return super.getPayTable();
     }
 
