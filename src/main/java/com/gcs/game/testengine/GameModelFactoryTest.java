@@ -35,6 +35,7 @@ import com.gcs.game.testengine.math.model20261007.Model20261007Test;
 import com.gcs.game.testengine.math.model20261021.Model20261021Test;
 import com.gcs.game.testengine.math.model20261109.Model20261109Test;
 import com.gcs.game.testengine.math.model20261124.Model20261124Test;
+import com.gcs.game.testengine.math.model20261208.Model20261208Test;
 import com.gcs.game.testengine.math.model5070530.Model5070530Test;
 import com.gcs.game.testengine.math.model6060630.Model6060630BonusTest;
 import com.gcs.game.testengine.math.model6060630.Model6060630Test;
@@ -201,6 +202,9 @@ public class GameModelFactoryTest extends GameModelFactory {
                 break;
             case "20261124":
                 model = new Model20261124Test();
+                break;
+            case "20261208":
+                model = new Model20261208Test();
                 break;
             default:
                 break;

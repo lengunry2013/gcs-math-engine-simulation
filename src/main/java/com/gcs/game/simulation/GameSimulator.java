@@ -23,6 +23,7 @@ import com.gcs.game.engine.math.model20261007.Model20261007Engine;
 import com.gcs.game.engine.math.model20261021.Model20261021Engine;
 import com.gcs.game.engine.math.model20261109.Model20261109Engine;
 import com.gcs.game.engine.math.model20261124.Model20261124Engine;
+import com.gcs.game.engine.math.model20261208.Model20261208Engine;
 import com.gcs.game.engine.math.model5070530.Model5070530Engine;
 import com.gcs.game.engine.math.model6060630.Model6060630Engine;
 import com.gcs.game.engine.math.model6080630.Model6080630Engine;
@@ -53,7 +54,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class GameSimulator {
-    private static String simulation_version_info = "20261209_V1.0";
+    private static String simulation_version_info = "20261218_V1.0";
 
     public static void main(String[] args) {
         if (args.length > 0) {
@@ -173,6 +174,9 @@ public class GameSimulator {
                                 kenoSpinResult.spinResult(engine, gameLogicBean, configInfo, kenoModel);
                             } else if (engine instanceof Model20261124Engine) {
                                 GoldenCloverKenoSpinResult kenoSpinResult = new GoldenCloverKenoSpinResult();
+                                kenoSpinResult.spinResult(engine, gameLogicBean, configInfo, kenoModel);
+                            } else if (engine instanceof Model20261208Engine) {
+                                MonkeyPartyKenoSpinResult kenoSpinResult = new MonkeyPartyKenoSpinResult();
                                 kenoSpinResult.spinResult(engine, gameLogicBean, configInfo, kenoModel);
                             }
                         }
