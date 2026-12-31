@@ -54,7 +54,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class GameSimulator {
-    private static String simulation_version_info = "20261218_V1.0";
+    private static String simulation_version_info = "20261225_V1.0";
 
     public static void main(String[] args) {
         if (args.length > 0) {

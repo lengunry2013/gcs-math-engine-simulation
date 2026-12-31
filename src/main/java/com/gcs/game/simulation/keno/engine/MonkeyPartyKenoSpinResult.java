@@ -8,13 +8,13 @@ import com.gcs.game.engine.keno.vo.KenoResult;
 import com.gcs.game.exception.InvalidBetException;
 import com.gcs.game.exception.InvalidGameStateException;
 import com.gcs.game.exception.InvalidPlayerInputException;
-import com.gcs.game.simulation.keno.vo.GoldenCloverKenoResultInfo;
 import com.gcs.game.simulation.keno.vo.KenoConfigInfo;
 import com.gcs.game.simulation.keno.vo.KenoResultInfo;
 import com.gcs.game.simulation.keno.vo.MonkeyPartyKenoResultInfo;
 import com.gcs.game.simulation.util.BaseConstant;
 import com.gcs.game.simulation.util.FileWriteUtil;
 import com.gcs.game.simulation.vo.BaseConfigInfo;
+import com.gcs.game.testengine.math.model20261208.Model20261208Test;
 import com.gcs.game.utils.GameConstant;
 import com.gcs.game.utils.RandomUtil;
 import com.gcs.game.vo.BaseGameLogicBean;
@@ -26,7 +26,7 @@ import java.util.Map;
 
 public class MonkeyPartyKenoSpinResult extends KenoEngineResult {
 
-    public static final long[] BET_LEVEL = new long[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 25, 30, 35, 40};
+    public static final long[] BET_LEVEL = new long[]{1, 2, 3, 4, 5, 6, 7, 8};
 
     public MonkeyPartyKenoSpinResult() {
 
@@ -65,10 +65,16 @@ public class MonkeyPartyKenoSpinResult extends KenoEngineResult {
             long totalBet = gameLogicBean.getSumBetCredit();
             initCredit -= totalBet;
             long winCredit = gameLogicBean.getSumWinCredit();
-            List<Integer> winMul = kenoResult.getWinMul();
-            if (ObjectUtil.isNotEmpty(winMul)) {
-                int size = winMul.size();
-                resultInfo.getBaseWinMulHit()[size - 1]++;
+            int winMul = kenoResult.getBaseMul();
+            if (winMul > 0) {
+                int mulIndex = 0;
+                for (int j = 0; j < Model20261208Test.WIN_MUL.length; j++) {
+                    if (winMul == Model20261208Test.WIN_MUL[j]) {
+                        mulIndex = j;
+                        break;
+                    }
+                }
+                resultInfo.getBaseWinMulHit()[mulIndex]++;
             }
             int matchCount = kenoResult.getMatchCount();
             int selectIndex = kenoResult.getSelectNumbers().size() - kenoModel.minSelectNumbersCount();
